@@ -13,12 +13,10 @@
         .scrollbar-hide::-webkit-scrollbar { display: none; }
         .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
         
-        /* Transición de altura para el encabezado */
         #main-header { transition: height 0.7s cubic-bezier(0.4, 0, 0.2, 1); }
         .header-expanded { height: 420px; }
         .header-collapsed { height: 112px; } 
 
-        /* Animación de entrada para el modal */
         .modal-enter { animation: slideUp 0.4s ease-out forwards; }
         @keyframes slideUp {
             from { transform: translateY(100%); opacity: 0; }
@@ -75,7 +73,7 @@
             <div class="relative">
                 <div class="absolute left-6 top-10 bottom-10 w-[1px] bg-zinc-800/40"></div>
                 <div id="steps-container" class="space-y-12">
-                    <!-- Los pasos se inyectan dinámicamente mediante JavaScript -->
+                    <!-- Pasos inyectados por JavaScript -->
                 </div>
             </div>
 
@@ -175,7 +173,7 @@
                     <h3 class="text-3xl font-serif font-bold text-white">Mi Diario Secreto</h3>
                     <button onclick="toggleJournal(false)" class="text-zinc-600 font-black uppercase text-[10px] tracking-widest hover:text-white transition-colors">Cerrar</button>
                 </div>
-                <textarea id="journal-input" class="w-full h-80 bg-zinc-800/40 rounded-3xl p-8 text-white border-2 border-zinc-800 focus:border-amber-500/50 focus:ring-0 text-xl transition-all shadow-inner placeholder:text-zinc-700" placeholder="Querido Pastor, hoy me di cuenta de que..."></textarea>
+                <textarea id="journal-input" class="w-full h-80 bg-zinc-800/40 rounded-3xl p-8 text-white border-2 border-zinc-700 focus:border-amber-500/50 focus:ring-0 text-xl transition-all shadow-inner placeholder:text-zinc-700" placeholder="Querido Pastor, hoy me di cuenta de que..."></textarea>
                 <button onclick="saveJournal()" class="w-full mt-10 py-5 bg-amber-500 text-black rounded-2xl font-black uppercase tracking-widest shadow-2xl transition-all active:scale-[0.98]">Guardar para la Eternidad</button>
             </div>
         </div>
@@ -214,11 +212,11 @@
                 icon: "search", 
                 duration: "3 min", 
                 buttonText: "¡Admito que soy el Uno!", 
-                verse: "Mateo 18:12-14", 
-                scripture: "“¿No deja las noventa y nueve y va en busca de la descarriada?”", 
+                verse: "Mateo 18 / Juan 10", 
+                scripture: "“El buen pastor da su vida por las ovejas”.", 
                 reflection: "¿Consideras que Dios gasta 'demasiado' en ti? ¡Para el Jefe, eres Su mejor inversión!", 
-                fullText: "«¿Qué les parece? Si un hombre tiene cien ovejas y una de ellas se ha descarriado, ¿no deja las noventa y nueve en los montes y va en busca de la descarriada? Y si sucede que la encuentra, les digo que se alegra más por esa que por las noventa y nueve que no se descarriaron. De la misma manera, no es la voluntad de su Padre que está en los cielos que se pierda uno solo de estos pequeños». (Mateo 18:12-14)",
-                body: "¡Escucha bien! En el liderazgo corporativo, si la ganancia no compensa el esfuerzo, descartas el proyecto. Dicen que es 'buena mayordomía'. Pero Jesús rompe las leyes del mercado. Él gastará tiempo, esfuerzo y hasta Su propia vida por UNA sola oveja.\n\n¿Por qué? Porque para el Buen Pastor, tú no eres un número de inventario; eres el motivo de todo el operativo." 
+                fullText: "«¿Qué les parece? Si un hombre tiene cien ovejas y una de ellas se ha descarriado, ¿no deja las noventa y nueve en los montes y va en busca de la descarriada? Y si sucede que la encuentra... se alegra más por esa que por las noventa y nueve que no se descarriaron». (Mateo 18:12-14)\n\n«Yo soy el buen pastor; el buen pastor da su vida por las ovejas. El asalariado... ve venir al lobo, abandona las ovejas y huye... Yo soy el buen pastor, y conozco mis ovejas y ellas me conocen... y doy mi vida por las ovejas. Tengo otras ovejas que no son de este redil; a esas también debo traer, y oirán mi voz, y habrá un solo rebaño con un solo pastor». (Juan 10:11-16)",
+                body: "¡Escucha bien! En el liderazgo corporativo, si la ganancia no compensa el esfuerzo, descartas el proyecto. Pero Jesús rompe las leyes del mercado. Él gastará tiempo y vida por UNA sola oveja. Él no es un asalariado que huye cuando viene el lobo; Él se queda, pelea y da Su vida porque tú le perteneces." 
             },
             { 
                 id: 3, 
@@ -231,7 +229,7 @@
                 scripture: "“Yo mismo iré a buscar a mis ovejas... las libraré del día nublado”.", 
                 reflection: "¿En qué desierto o día nublado te encontró el Pastor esta vez?", 
                 fullText: "«Porque así dice el Señor Dios: He aquí, yo mismo buscaré mis ovejas y las cuidaré. Como un pastor cuida su rebaño el día que está en medio de sus ovejas dispersas, así cuidaré yo mis ovejas y las libraré de todos los lugares adonde fueron dispersadas un día nublado y sombrío. Las sacaré de los pueblos y las reuniré de las tierras... Yo mismo apacentaré mis ovejas y las haré descansar —declara el Señor Dios. Buscaré la perdida, haré volver la descarriada, vendaré la herida y fortaleceré la enferma... Pondré sobre ellas un solo pastor que las apacentará...» (Ezequiel 34:11-24)",
-                body: "¡Vaya! Dios no espera sentado en Su trono a que logres volver. Él se pone las botas y sale al fango a buscarte. Su misión es artesanal: te busca en el lugar exacto donde te perdiste, venda tu herida y te apacienta. Él no busca multitudes anónimas, Él busca corazones uno por uno." 
+                body: "Dios no espera sentado en Su trono a que logres volver. Él se pone las botas y sale al fango a buscarte. Su misión es artesanal: te busca en el lugar exacto donde te perdiste, venda tu herida y te apacienta. Él no busca multitudes anónimas, Él busca corazones uno por uno." 
             },
             { 
                 id: 4, 
@@ -358,7 +356,6 @@
             document.getElementById('modal-cta').innerText = step.buttonText;
             document.getElementById('modal-cta').onclick = () => completeStep(step.id);
             
-            // Inyectar fuente bíblica expandible
             const sourceContainer = document.getElementById('biblical-source-container');
             const fullTextEl = document.getElementById('modal-full-text');
             if (step.fullText) {
