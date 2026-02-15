@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Casa de Juanita | ADN de Rescatista #23</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .font-serif { font-family: 'Playfair Display', serif; }
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+        .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        /* Transición de altura para el encabezado */
+        #main-header { transition: height 0.7s cubic-bezier(0.4, 0, 0.2, 1); }
+        .header-expanded { height: 420px; }
+        .header-collapsed { height: 112px; } 
+
+        /* Animación de entrada para el modal */
+        .modal-enter { animation: slideUp 0.4s ease-out forwards; }
+        @keyframes slideUp {
+            from { transform: translateY(100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .step-locked { opacity: 0.2; transform: scale(0.95); cursor: not-allowed; }
+        
+        details summary::-webkit-details-marker { display: none; }
+        details[open] summary i { transform: rotate(180deg); }
+    </style>
+</head>
+<body class="bg-zinc-950 text-zinc-100 antialiased overflow-hidden">
+
+    <div class="flex flex-col h-screen max-w-md mx-auto bg-zinc-950 shadow-2xl relative overflow-hidden border-x border-zinc-800">
+        
+        <!-- Header Adaptativo -->
+        <header id="main-header" class="header-expanded relative overflow-hidden flex flex-col justify-end">
+            <div class="absolute inset-0 z-0 bg-zinc-900">
+                <img src="https://i.imgur.com/kLMyyBR.jpeg" alt="" class="w-full h-full object-cover opacity-90 transition-transform duration-[2000ms] hover:scale-110">
+                <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/40 to-transparent"></div>
+                <div id="header-overlay-top" class="absolute inset-0 bg-gradient-to-b from-zinc-950/40 via-transparent to-transparent"></div>
+            </div>
+
+            <div id="header-content" class="px-6 pb-10 relative z-10">
+                <h2 id="brand-tag" class="text-amber-500 text-[10px] font-black uppercase tracking-[0.5em] mb-3 flex items-center gap-2 drop-shadow-lg transition-all">
+                    <i data-lucide="home" class="w-2.5 h-2.5"></i> La Casa de Juanita Presenta:
+                </h2>
+                <h1 id="main-title" class="text-4xl font-serif font-bold text-white tracking-tight leading-none drop-shadow-2xl transition-all">
+                    ADN de Rescatista <span id="slogan-hash" class="text-amber-500 block mt-1">#23</span>
+                </h1>
+                
+                <div id="header-badges" class="mt-6 flex items-center gap-4 transition-opacity">
+                    <div class="px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-xl border border-white/20 text-[9px] font-black uppercase tracking-[0.2em] text-zinc-200">
+                        Operativo: El Carácter
+                    </div>
+                    <div class="flex -space-x-2">
+                        <div class="w-6 h-6 rounded-full border border-zinc-900 bg-zinc-800 flex items-center justify-center"><i data-lucide="shield" class="w-2.5 h-2.5 text-amber-500"></i></div>
+                        <div class="w-6 h-6 rounded-full border border-zinc-900 bg-zinc-800 flex items-center justify-center"><i data-lucide="search" class="w-2.5 h-2.5 text-amber-500"></i></div>
+                        <div class="w-6 h-6 rounded-full border border-zinc-900 bg-zinc-800 flex items-center justify-center"><i data-lucide="heart" class="w-2.5 h-2.5 text-amber-500 fill-current"></i></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="zap-indicator" class="absolute top-10 right-6 z-10 transition-all duration-500">
+                <div class="w-12 h-12 rounded-full bg-amber-500 flex items-center justify-center text-black shadow-[0_0_30px_rgba(245,158,11,0.5)]">
+                    <i data-lucide="zap" class="w-6 h-6 fill-current"></i>
+                </div>
+            </div>
+        </header>
+
+        <!-- Ruta Principal -->
+        <main class="flex-1 overflow-y-auto p-6 scrollbar-hide pb-28 space-y-8">
+            <div class="relative">
+                <div class="absolute left-6 top-10 bottom-10 w-[1px] bg-zinc-800/40"></div>
+                <div id="steps-container" class="space-y-12">
+                    <!-- Los pasos se inyectan dinámicamente mediante JavaScript -->
+                </div>
+            </div>
+
+            <div class="mt-8 bg-gradient-to-br from-amber-500 to-amber-600 rounded-[2.5rem] p-8 text-black relative overflow-hidden shadow-2xl">
+                <div class="relative z-10">
+                    <h3 class="font-serif font-black text-2xl mb-2 italic">Reflexión Final</h3>
+                    <p class="text-black/80 text-sm font-bold mb-6 italic leading-snug">
+                        "Eres valioso porque eres una oveja de Su prado, y no hay nada que tu Buen Pastor no haga por ti."
+                    </p>
+                    <button onclick="toggleJournal(true)" class="flex items-center gap-2 text-[10px] font-black uppercase bg-black text-white px-8 py-3.5 rounded-full hover:scale-105 transition-transform shadow-xl">
+                        <i data-lucide="pen-line" class="w-4 h-4"></i> Habla con el Pastor
+                    </button>
+                </div>
+                <i data-lucide="zap" class="absolute -bottom-10 -right-10 w-48 h-48 text-black/10 -rotate-12"></i>
+            </div>
+        </main>
+
+        <!-- Navegación Inferior -->
+        <nav class="h-24 bg-zinc-900/90 backdrop-blur-3xl border-t border-zinc-800/50 flex items-center justify-around px-10">
+            <div class="flex flex-col items-center gap-1.5 text-amber-500 scale-110 cursor-pointer">
+                <i data-lucide="zap" class="w-7 h-7 fill-current"></i>
+                <span class="text-[9px] font-black uppercase tracking-widest">Show</span>
+            </div>
+            <div class="flex flex-col items-center gap-1.5 text-zinc-600 hover:text-zinc-400 transition-colors cursor-pointer">
+                <i data-lucide="navigation" class="w-7 h-7"></i>
+                <span class="text-[9px] font-black uppercase tracking-widest">Mapa</span>
+            </div>
+            <div class="flex flex-col items-center gap-1.5 text-zinc-600 hover:text-zinc-400 transition-colors cursor-pointer">
+                <i data-lucide="anchor" class="w-7 h-7"></i>
+                <span class="text-[9px] font-black uppercase tracking-widest">Ancla</span>
+            </div>
+        </nav>
+
+        <!-- Modal de Sesión -->
+        <div id="session-modal" class="fixed inset-0 bg-zinc-950 z-50 hidden flex-col modal-enter">
+            <div class="px-6 pt-12 pb-6 flex items-center justify-between border-b border-zinc-900 bg-zinc-900/50 backdrop-blur-2xl sticky top-0 z-20">
+                <button onclick="closeSession()" class="p-2 text-zinc-500 hover:text-white transition-colors">
+                    <i data-lucide="chevron-left" class="w-8 h-8"></i>
+                </button>
+                <div class="text-center px-4">
+                    <span id="modal-type" class="text-[10px] font-black uppercase text-amber-500 tracking-[0.3em]"></span>
+                    <h4 id="modal-title" class="font-serif font-bold text-white text-xl tracking-tight leading-tight"></h4>
+                </div>
+                <div class="w-10"></div>
+            </div>
+
+            <div id="modal-scroll-area" class="flex-1 overflow-y-auto px-8 py-10 space-y-10 scrollbar-hide bg-zinc-950">
+                <!-- Caja de Cita Principal -->
+                <div class="bg-gradient-to-br from-zinc-800/50 to-zinc-900/50 p-10 rounded-[2.5rem] border border-zinc-700/50 shadow-2xl relative">
+                    <div class="absolute -top-4 -left-2 text-amber-500/20 text-8xl font-serif">“</div>
+                    <div class="flex items-center gap-2 mb-6 text-amber-500 relative z-10">
+                        <i data-lucide="book-open" class="w-4 h-4"></i>
+                        <span id="modal-verse" class="text-[10px] font-black uppercase tracking-widest"></span>
+                    </div>
+                    <p id="modal-scripture" class="text-2xl font-serif italic text-white leading-relaxed relative z-10 drop-shadow-sm"></p>
+                </div>
+
+                <!-- Fuente Bíblica Grupal Expandible -->
+                <div id="biblical-source-container" class="hidden">
+                    <details class="bg-amber-500/5 border border-amber-500/10 rounded-2xl overflow-hidden transition-all shadow-lg">
+                        <summary class="p-5 cursor-pointer flex items-center justify-between hover:bg-amber-500/10 transition-colors">
+                            <div class="flex items-center gap-3">
+                                <div class="w-8 h-8 rounded-full bg-amber-500/20 flex items-center justify-center text-amber-500">
+                                    <i data-lucide="sparkles" class="w-4 h-4"></i>
+                                </div>
+                                <span class="text-xs font-bold uppercase tracking-widest text-amber-500/80">El Latido de Su Palabra</span>
+                            </div>
+                            <i data-lucide="chevron-down" class="w-5 h-5 text-amber-500 transition-transform duration-300"></i>
+                        </summary>
+                        <div id="modal-full-text" class="p-6 text-zinc-300 leading-relaxed text-sm border-t border-amber-500/10 bg-zinc-950/80 font-medium italic">
+                            <!-- Inyectado vía JS -->
+                        </div>
+                    </details>
+                </div>
+
+                <!-- Resumen de la Enseñanza -->
+                <div id="modal-body" class="text-zinc-300 leading-relaxed text-xl space-y-8 font-medium"></div>
+
+                <!-- Reflexión -->
+                <div class="pt-10 border-t border-zinc-800">
+                    <h5 class="text-[10px] font-black uppercase text-zinc-500 tracking-[0.4em] mb-8 text-center uppercase">Pregunta para tu alma</h5>
+                    <div class="bg-amber-500/5 p-10 rounded-[2.5rem] border border-amber-500/10 shadow-inner">
+                        <p id="modal-reflection" class="text-amber-500 font-serif italic text-2xl text-center leading-relaxed"></p>
+                    </div>
+                </div>
+
+                <div class="pt-6 pb-20">
+                    <button id="modal-cta" class="w-full py-5 bg-white text-black rounded-2xl font-black text-lg uppercase tracking-widest hover:bg-amber-500 transition-all active:scale-[0.97] shadow-[0_0_40px_rgba(255,255,255,0.15)]"></button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Diario -->
+        <div id="journal-modal" class="fixed inset-0 bg-black/80 backdrop-blur-2xl z-[60] hidden items-end">
+            <div class="bg-zinc-900 w-full rounded-t-[3.5rem] p-12 modal-enter border-t border-zinc-800 shadow-2xl">
+                <div class="flex justify-between items-center mb-10">
+                    <h3 class="text-3xl font-serif font-bold text-white">Mi Diario Secreto</h3>
+                    <button onclick="toggleJournal(false)" class="text-zinc-600 font-black uppercase text-[10px] tracking-widest hover:text-white transition-colors">Cerrar</button>
+                </div>
+                <textarea id="journal-input" class="w-full h-80 bg-zinc-800/40 rounded-3xl p-8 text-white border-2 border-zinc-800 focus:border-amber-500/50 focus:ring-0 text-xl transition-all shadow-inner placeholder:text-zinc-700" placeholder="Querido Pastor, hoy me di cuenta de que..."></textarea>
+                <button onclick="saveJournal()" class="w-full mt-10 py-5 bg-amber-500 text-black rounded-2xl font-black uppercase tracking-widest shadow-2xl transition-all active:scale-[0.98]">Guardar para la Eternidad</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const steps = [
+            { 
+                id: 0, 
+                type: "La Historia", 
+                title: "El Coraje", 
+                icon: "smile", 
+                duration: "3 min", 
+                buttonText: "¡Recibo esa inspiración!", 
+                verse: "Dan Millman", 
+                scripture: "“¿Empezaré a morirme ahora mismo?”", 
+                reflection: "¿Estarías dispuesto a darlo todo por alguien que amas? Jesús lo hizo a propósito por ti.", 
+                body: "—Entonces, ¿tú crees que soy valiente? —preguntó la muchacha.\n—Claro que sí.\n—Quizá lo sea, pero es porque he recibido la inspiración de algunos maestros. Te hablaré de uno. Hace muchos años, cuando trabajaba como voluntaria en el hospital de Stanford, conocí a una niña, Liza, que sufría una rara enfermedad muy grave. Al parecer, su única posibilidad de recuperación era una transfusión de sangre de su hermanito de cinco años, que había sobrevivido milagrosamente a la misma enfermedad y había desarrollado los anticuerpos necesarios para combatirla.\n\nEl médico le explicó la situación al niño y le preguntó si estaría dispuesto a donar sangre a su hermana. Lo vi vacilar apenas un momento antes de hacer una inspiración profunda y responder: «Sí, lo haré si es para salvar a Liza».\n\nMientras se realizaba la transfusión, el niño permaneció en una cama junto a la de su hermana, sonriendo, como todos los presentes, al ver cómo el color volvía a las mejillas de Liza. Después, su rostro palideció y se esfumó su sonrisa. Levantó los ojos hacia el médico y le preguntó con voz temblorosa: «¿Empezaré a morirme ahora mismo?».\n\nEn su inocencia de niño, había entendido mal al médico y pensaba que tenía que dar a su hermana toda su sangre.\n\n—Sí —añadió la narradora, he aprendido a ser valiente porque he tenido maestros inspirados." 
+            },
+            { 
+                id: 1, 
+                type: "La Fuerza", 
+                title: "El Amor Creativo", 
+                icon: "heart", 
+                duration: "2 min", 
+                buttonText: "¡Difundo Su amor!", 
+                verse: "Madre Teresa de Calcuta", 
+                scripture: "“Sé la expresión viviente de la bondad de Dios”.", 
+                reflection: "¿Quién es la primera persona que verá la bondad de Dios en ti hoy al salir de casa?", 
+                body: "Por dondequiera que vayas, difunde el amor: ante todo en tu propia casa. Brinda amor a tus hijos, a tu mujer o tu marido, al vecino de al lado… No dejes que nadie llegue jamás a ti sin que al irse se sienta mejor y más feliz.\n\nMadre Teresa de Calcuta" 
+            },
+            { 
+                id: 2, 
+                type: "El Operativo", 
+                title: "Tú Eres el Motivo", 
+                icon: "search", 
+                duration: "3 min", 
+                buttonText: "¡Admito que soy el Uno!", 
+                verse: "Mateo 18:12-14", 
+                scripture: "“¿No deja las noventa y nueve y va en busca de la descarriada?”", 
+                reflection: "¿Consideras que Dios gasta 'demasiado' en ti? ¡Para el Jefe, eres Su mejor inversión!", 
+                fullText: "«¿Qué les parece? Si un hombre tiene cien ovejas y una de ellas se ha descarriado, ¿no deja las noventa y nueve en los montes y va en busca de la descarriada? Y si sucede que la encuentra, les digo que se alegra más por esa que por las noventa y nueve que no se descarriaron. De la misma manera, no es la voluntad de su Padre que está en los cielos que se pierda uno solo de estos pequeños». (Mateo 18:12-14)",
+                body: "¡Escucha bien! En el liderazgo corporativo, si la ganancia no compensa el esfuerzo, descartas el proyecto. Dicen que es 'buena mayordomía'. Pero Jesús rompe las leyes del mercado. Él gastará tiempo, esfuerzo y hasta Su propia vida por UNA sola oveja.\n\n¿Por qué? Porque para el Buen Pastor, tú no eres un número de inventario; eres el motivo de todo el operativo." 
+            },
+            { 
+                id: 3, 
+                type: "Atributo I", 
+                title: "Buscador de Almas", 
+                icon: "search", 
+                duration: "4 min", 
+                buttonText: "¡Gracias por encontrarme!", 
+                verse: "Ezequiel 34:11-24", 
+                scripture: "“Yo mismo iré a buscar a mis ovejas... las libraré del día nublado”.", 
+                reflection: "¿En qué desierto o día nublado te encontró el Pastor esta vez?", 
+                fullText: "«Porque así dice el Señor Dios: He aquí, yo mismo buscaré mis ovejas y las cuidaré. Como un pastor cuida su rebaño el día que está en medio de sus ovejas dispersas, así cuidaré yo mis ovejas y las libraré de todos los lugares adonde fueron dispersadas un día nublado y sombrío. Las sacaré de los pueblos y las reuniré de las tierras... Yo mismo apacentaré mis ovejas y las haré descansar —declara el Señor Dios. Buscaré la perdida, haré volver la descarriada, vendaré la herida y fortaleceré la enferma... Pondré sobre ellas un solo pastor que las apacentará...» (Ezequiel 34:11-24)",
+                body: "¡Vaya! Dios no espera sentado en Su trono a que logres volver. Él se pone las botas y sale al fango a buscarte. Su misión es artesanal: te busca en el lugar exacto donde te perdiste, venda tu herida y te apacienta. Él no busca multitudes anónimas, Él busca corazones uno por uno." 
+            },
+            { 
+                id: 4, 
+                type: "Atributo II", 
+                title: "El Inversionista", 
+                icon: "zap", 
+                duration: "3 min", 
+                buttonText: "¡Él se encarga de todo!", 
+                verse: "Naturaleza del Pastor", 
+                scripture: "“El Pastor provee por naturaleza”.", 
+                reflection: "Si David se reía de saber que Dios cubría todo, ¿por qué nosotros seguimos tan estresados?", 
+                body: "El Pastor provee porque es Su naturaleza. David entendía perfectamente el oficio y sabía la enorme inversión personal que hace un pastor para cuidar a sus ovejas. Me imagino a David —mientras Dios le daba las palabras— riéndose por dentro y diciendo: 'Sí, así es. Como pastor, yo me encargo de todo. A estas ovejas no les faltará nada'.\n\nY con el peso de esa revelación, David se dio cuenta de que él mismo era la oveja bajo el cuidado del Jefe. No es optimismo ciego, es una garantía legal del suministro celestial." 
+            },
+            { 
+                id: 5, 
+                type: "Atributo III", 
+                title: "Escolta de Alto Nivel", 
+                icon: "shield", 
+                duration: "4 min", 
+                buttonText: "¡Mi Pastor es un Guerrero!", 
+                verse: "1 Samuel 17:34-36", 
+                scripture: "“Tu siervo mataba al león y al oso para rescatarlas”.", 
+                reflection: "¿Ves al Pastor como un hombre apacible o como el guerrero que te rescata de la boca del león?", 
+                fullText: "«Pero David respondió a Saúl: Tu siervo apacentaba las ovejas de su padre, y cuando venía un león o un oso y tomaba una oveja del rebaño, yo salía tras él, lo atacaba y rescataba la oveja de su boca; y cuando se levantaba contra mí, lo tomaba por la quijada, lo hería y lo mataba. Tu siervo ha matado tanto al león como al oso; y este filisteo incircunciso será como uno de ellos». (1 Samuel 17:34-36)",
+                body: "¡Escucha bien! Quítate de la cabeza esa imagen del pastor debilucho. David no era un modelo de pasarela con una túnica de seda; era un guerrero que le abría la boca a los leones para sacar a sus ovejas. ¡Ese es mi tipo de Pastor!\n\nLa verdadera imagen de Dios es la de un defensor poderoso. Él no mira tu crisis por televisión; Él se mete en el ring, te quita de las garras del enemigo y pelea por lo que le pertenece." 
+            },
+            { 
+                id: 6, 
+                type: "Atributo IV", 
+                title: "Amor Extremo", 
+                icon: "heart", 
+                duration: "3 min", 
+                buttonText: "¡Recibo Tu amor!", 
+                verse: "Juan 10:1-30", 
+                scripture: "“Nadie tiene un amor mayor que este: dar la vida por sus amigos”.", 
+                reflection: "Como animal de presa, tu única defensa es correr. ¿Entiendes ahora por qué necesitas tanto al Pastor?", 
+                fullText: "«Yo soy el buen pastor; el buen pastor da su vida por las ovejas... Mis ovejas oyen mi voz, y yo las conozco y ellas me siguen; y yo les doy vida eterna y jamás perecerán, y nadie las arrebatará de mi mano. Mi Padre que me las dio es mayor que todos, y nadie las puede arrebatar de la mano del Padre. Yo y el Padre somos uno». (Juan 10:1-30)",
+                body: "Las ovejas son animales de presa; su única defensa es huir. Por eso, su vida siempre está en riesgo si caminan solas. Jesús anunció Su propia muerte sacrificial porque sabía cuánto las necesitabas.\n\n¿Entiendes ahora cuán valioso eres? Jesús dejó el palacio para redimirte a ti, el 'Uno'. Eres tan valioso que el cielo se quedó vacío por un momento para que tu redil estuviera lleno. ¡Eso es amor extremo!" 
+            },
+            { 
+                id: 7, 
+                type: "Visión Eterna", 
+                title: "El Trono y el Cayado", 
+                icon: "star", 
+                duration: "2 min", 
+                buttonText: "¡Hacia las Aguas de Vida!", 
+                verse: "Apocalipsis 7:13-17", 
+                scripture: "“El Cordero en el trono los pastoreará y guiará”.", 
+                reflection: "Esta ruta no termina en el fango del valle, termina en las fuentes de aguas de vida eterna.", 
+                fullText: "«Y uno de los ancianos habló, diciéndome: Estos que están vestidos con vestiduras blancas, ¿quiénes son y de dónde han venido?... Él me dijo: Estos son los que vienen de la gran tribulación... Ya no tendrán hambre ni sed, ni el sol los afligirá, ni calor alguno; pues el Cordero que está en medio del trono los pastoreará y los guiará a fuentes de aguas de vida; y Dios enjugará toda lágrima de sus ojos». (Apocalipsis 7:13-17)",
+                body: "¡Qué gran cierre! El Cordero que fue sacrificado ahora es el Pastor que reina desde el trono. Él promete que no tendrás más sed ni el sol te afligirá. \n\nHoy, ese Pastor te está guiando no solo a través de tu crisis actual, sino hacia una eternidad donde Dios mismo enjugará cada lágrima de tus ojos. Estás a salvo en casa." 
+            }
+        ];
+
+        let completedSteps = [];
+        let isJourneyStarted = false;
+
+        lucide.createIcons();
+
+        function renderSteps() {
+            const container = document.getElementById('steps-container');
+            container.innerHTML = '';
+            
+            steps.forEach((step, idx) => {
+                const isCompleted = completedSteps.includes(step.id);
+                const isCurrent = !isCompleted && (idx === 0 || completedSteps.includes(steps[idx - 1].id));
+                const isLocked = !isCompleted && !isCurrent;
+                
+                const stepEl = document.createElement('div');
+                stepEl.className = `relative flex items-center gap-6 cursor-pointer group transition-all duration-500 ${isLocked ? 'step-locked' : 'hover:scale-[1.02]'}`;
+                if (!isLocked) stepEl.onclick = () => openSession(step);
+                
+                stepEl.innerHTML = `
+                    <div class="z-10 w-12 h-12 rounded-full flex items-center justify-center shadow-lg transition-all ${
+                        isCompleted ? 'bg-amber-500 text-black' : 
+                        isCurrent ? 'bg-white text-black scale-125 ring-4 ring-amber-500/20' : 
+                        'bg-zinc-900 text-zinc-500 border border-zinc-800'
+                    }">
+                        <i data-lucide="${isCompleted ? 'check-circle-2' : step.icon}" class="w-6 h-6"></i>
+                    </div>
+                    <div class="flex-1 p-5 rounded-[2rem] transition-all border ${
+                        isCurrent ? 'bg-zinc-900/40 border-amber-500/20 shadow-[0_15px_35px_rgba(0,0,0,0.3)]' : 'bg-transparent border-transparent'
+                    }">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <span class="text-[9px] font-black uppercase tracking-widest ${isCurrent ? 'text-amber-500' : 'text-zinc-600'}">
+                                    ${step.type} • ${step.duration}
+                                </span>
+                                <h3 class="font-bold text-xl ${isCurrent ? 'text-white' : 'text-zinc-500'}">${step.title}</h3>
+                            </div>
+                            ${isCurrent ? '<i data-lucide="chevron-right" class="w-5 h-5 text-amber-500 mt-2 animate-pulse"></i>' : ''}
+                        </div>
+                    </div>
+                `;
+                container.appendChild(stepEl);
+            });
+            lucide.createIcons();
+        }
+
+        function openSession(step) {
+            const header = document.getElementById('main-header');
+            const modal = document.getElementById('session-modal');
+            const scrollArea = document.getElementById('modal-scroll-area');
+
+            if (!isJourneyStarted) {
+                isJourneyStarted = true;
+                header.classList.remove('header-expanded');
+                header.classList.add('header-collapsed');
+                
+                document.getElementById('brand-tag').classList.replace('text-[10px]', 'text-[7px]');
+                document.getElementById('brand-tag').classList.add('opacity-60', 'mb-0.5');
+                document.getElementById('main-title').classList.replace('text-4xl', 'text-lg');
+                document.getElementById('slogan-hash').classList.replace('block', 'inline');
+                document.getElementById('slogan-hash').classList.add('ml-1');
+                document.getElementById('header-badges').classList.add('hidden');
+                document.getElementById('zap-indicator').classList.add('top-6', 'right-6', 'scale-75', 'opacity-50');
+            }
+
+            document.getElementById('modal-type').innerText = step.type;
+            document.getElementById('modal-title').innerText = step.title;
+            document.getElementById('modal-verse').innerText = step.verse;
+            document.getElementById('modal-scripture').innerText = step.scripture;
+            document.getElementById('modal-reflection').innerText = step.reflection;
+            document.getElementById('modal-cta').innerText = step.buttonText;
+            document.getElementById('modal-cta').onclick = () => completeStep(step.id);
+            
+            // Inyectar fuente bíblica expandible
+            const sourceContainer = document.getElementById('biblical-source-container');
+            const fullTextEl = document.getElementById('modal-full-text');
+            if (step.fullText) {
+                sourceContainer.classList.remove('hidden');
+                fullTextEl.innerHTML = step.fullText.split('\n').map(l => `<p class="mb-4">${l}</p>`).join('');
+                sourceContainer.querySelector('details').removeAttribute('open');
+            } else {
+                sourceContainer.classList.add('hidden');
+            }
+
+            const bodyContent = step.body.split('\n\n').map(p => 
+                `<p><span class="first-letter:text-5xl first-letter:font-serif first-letter:text-amber-500 first-letter:mr-3 first-letter:font-black first-letter:float-left first-letter:leading-[0.8]">${p}</span></p>`
+            ).join('');
+            document.getElementById('modal-body').innerHTML = bodyContent;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            
+            setTimeout(() => {
+                scrollArea.scrollTo({ top: 0, behavior: 'auto' });
+            }, 50);
+
+            lucide.createIcons();
+        }
+
+        function closeSession() {
+            const modal = document.getElementById('session-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function completeStep(id) {
+            if (!completedSteps.includes(id)) {
+                completedSteps.push(id);
+            }
+            closeSession();
+            renderSteps();
+        }
+
+        function toggleJournal(show) {
+            const modal = document.getElementById('journal-modal');
+            modal.style.display = show ? 'flex' : 'none';
+        }
+
+        function saveJournal() {
+            const text = document.getElementById('journal-input').value;
+            if (text) {
+                document.getElementById('journal-input').value = "";
+                toggleJournal(false);
+            }
+        }
+
+        renderSteps();
+    </script>
+</body>
+</html>
